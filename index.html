@@ -155,30 +155,29 @@
             gap: 6px;
             background: #e0f2fe;
             color: var(--primary);
-            padding: 3px 12px;
+            padding: 2px 10px;
             border-radius: 999px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
-        /* Mobile Style (< 768px) */
+        /* Mobile Style (< 768px - แถวละ 2 เมนู ขนาดกะทัดรัด พ้นแถบล่าง) */
         @media (max-width: 767px) {
-            .app-header { padding: 10px 10px 4px 10px; }
-            .school-logo { height: 42px; margin-bottom: 2px; }
-            .app-title { font-size: 1.3rem; line-height: 1.1; color: var(--primary); font-weight: 800; margin-bottom: 2px; }
-            .app-subtitle { font-size: 0.8rem; margin: 0 0 4px 0; font-weight: 600; color: #475569; }
+            .app-header { padding: 6px 8px 4px 8px; }
+            .school-logo { height: 34px; margin-bottom: 1px; }
+            .app-title { font-size: 1.15rem; line-height: 1.05; color: var(--primary); font-weight: 800; margin-bottom: 1px; }
+            .app-subtitle { font-size: 0.72rem; margin: 0 0 3px 0; font-weight: 600; color: #475569; }
             #mainMenu {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 16px 8px;
-                padding: 18px 12px;
+                gap: 6px 6px;
+                padding: 8px 10px 82px 10px;
                 align-content: start;
-                margin-bottom: 75px;
                 overflow-y: auto;
             }
-            .icon-box { width: 60px; height: 60px; border-radius: 16px; font-size: 1.6rem; margin-bottom: 6px; }
-            .menu-label { font-size: 0.95rem; line-height: 1.2; font-weight: 600; color: #0f172a; }
-            .menu-item { height: 105px; padding: 4px; }
+            .icon-box { width: 48px; height: 48px; border-radius: 14px; font-size: 1.3rem; margin-bottom: 4px; }
+            .menu-label { font-size: 0.84rem; line-height: 1.15; font-weight: 600; color: #0f172a; }
+            .menu-item { height: auto; min-height: 76px; padding: 2px; }
         }
 
         /* Tablet Style (768px - 1023px) */
@@ -190,9 +189,8 @@
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 24px 16px;
-                padding: 24px;
+                padding: 24px 24px 86px 24px;
                 align-content: center;
-                margin-bottom: 75px;
                 overflow-y: auto;
             }
             .icon-box { width: 70px; height: 70px; border-radius: 18px; font-size: 1.85rem; margin-bottom: 8px; }
@@ -209,10 +207,9 @@
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 30px 20px; 
-                padding: 26px 30px;
+                padding: 26px 30px 90px 30px;
                 max-width: 1200px;
                 align-content: center;
-                margin-bottom: 80px; 
             }
             .icon-box { width: 82px; height: 82px; border-radius: 22px; font-size: 2.1rem; margin-bottom: 10px; }
             .menu-label { font-size: 1.12rem; font-weight: 700; color: #0f172a; }
