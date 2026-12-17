@@ -451,14 +451,57 @@
     const STORAGE_PHONE = 'ps_sarabun_user_phone';
     const STORAGE_NAME = 'ps_sarabun_user_name';
     const STORAGE_ROLE = 'ps_sarabun_user_role';
+    const STORAGE_LAST_ACTIVITY = 'ps_sarabun_last_activity';
+    const IDLE_TIMEOUT_MS = 15 * 60 * 1000; // ไม่ใช้งานเกิน 15 นาที
 
     let pendingUrl = null; // เก็บ URL เมนูที่ผู้ใช้กดไว้ก่อนล็อกอิน
 
+    function touchActivity() {
+        if (localStorage.getItem(STORAGE_PHONE)) {
+            localStorage.setItem(STORAGE_LAST_ACTIVITY, String(Date.now()));
+        }
+    }
+
+    function checkIdleLogout() {
+        const savedPhone = localStorage.getItem(STORAGE_PHONE);
+        if (!savedPhone) return false;
+
+        const lastActivity = Number(localStorage.getItem(STORAGE_LAST_ACTIVITY) || 0);
+        if (!lastActivity) {
+            touchActivity();
+            return false;
+        }
+
+        if ((Date.now() - lastActivity) > IDLE_TIMEOUT_MS) {
+            handleLogout();
+            return true;
+        }
+        return false;
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+        if (!checkIdleLogout()) {
+            touchActivity();
+        }
         updateUserUI();
         document.getElementById('phoneInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') handleLogin();
         });
+
+        ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evt => {
+            window.addEventListener(evt, touchActivity, { passive: true });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                checkIdleLogout();
+            } else {
+                touchActivity();
+            }
+        });
+
+        window.addEventListener('focus', checkIdleLogout);
+        setInterval(checkIdleLogout, 15000);
     });
 
     function updateUserUI() {
@@ -520,6 +563,7 @@
                 localStorage.setItem(STORAGE_PHONE, cleanPhone);
                 localStorage.setItem(STORAGE_NAME, result.name || 'ผู้ใช้งานระบบ');
                 localStorage.setItem(STORAGE_ROLE, result.role || 'user');
+                touchActivity();
                 updateUserUI();
 
                 const urlToOpen = pendingUrl;
@@ -555,6 +599,8 @@
             return;
         }
 
+        checkIdleLogout();
+
         // ถ้ายังไม่ได้ล็อกอิน ให้แสดงกล่องล็อกอินมุมขวาบน
         const savedPhone = localStorage.getItem(STORAGE_PHONE);
         if (!savedPhone) {
@@ -563,6 +609,7 @@
             return;
         }
 
+        touchActivity();
         document.getElementById('headerArea').style.display = 'none';
         document.getElementById('mainMenu').style.display = 'none';
         document.getElementById('adminPanel').style.display = 'none';
@@ -574,6 +621,7 @@
     }
 
     function goHome() {
+        touchActivity();
         const iframe = document.getElementById('systemContent');
         iframe.src = "";
         iframe.style.display = 'none';
@@ -584,6 +632,8 @@
     }
 
     function openAdminPanel() {
+        if (checkIdleLogout()) return;
+        touchActivity();
         const iframe = document.getElementById('systemContent');
         iframe.src = "";
         iframe.style.display = 'none';
@@ -643,6 +693,8 @@
     }
 
     async function addNewUser() {
+        if (checkIdleLogout()) return;
+        touchActivity();
         const phone = document.getElementById('newPhone').value.replace(/\D/g, '');
         const name = document.getElementById('newName').value.trim();
         const role = document.getElementById('newRole').value;
@@ -696,6 +748,8 @@
     }
 
     async function toggleUserStatus(row) {
+        if (checkIdleLogout()) return;
+        touchActivity();
         const adminPhone = localStorage.getItem(STORAGE_PHONE) || '';
         try {
             const res = await fetch(AUTH_API_URL, {
@@ -711,6 +765,8 @@
     }
 
     async function deleteUserRow(row, phone) {
+        if (checkIdleLogout()) return;
+        touchActivity();
         if (!confirm(`ต้องการลบผู้ใช้งานเบอร์ ${phone} ใช่หรือไม่?`)) return;
         const adminPhone = localStorage.getItem(STORAGE_PHONE) || '';
         try {
@@ -730,6 +786,7 @@
         localStorage.removeItem(STORAGE_PHONE);
         localStorage.removeItem(STORAGE_NAME);
         localStorage.removeItem(STORAGE_ROLE);
+        localStorage.removeItem(STORAGE_LAST_ACTIVITY);
         pendingUrl = null;
         updateUserUI();
         goHome();
