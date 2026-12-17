@@ -36,8 +36,92 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        .app-wrapper {
+        /* --- หน้าเข้าสู่ระบบ (Login Overlay) --- */
+        #loginOverlay {
+            position: fixed;
+            inset: 0;
+            background: var(--main-gradient);
             display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            padding: 32px 24px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .login-logo {
+            height: 68px;
+            margin-bottom: 10px;
+        }
+
+        .login-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .login-subtitle {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        .phone-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1.1rem;
+            text-align: center;
+            letter-spacing: 1px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .phone-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-login {
+            width: 100%;
+            margin-top: 16px;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: var(--main-gradient);
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 82, 118, 0.3);
+            transition: transform 0.15s;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        #loginError {
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            display: none;
+        }
+
+        /* --- หน้าหลักแอป --- */
+        .app-wrapper {
+            display: none; /* ซ่อนไว้ก่อนจนกว่าจะล็อกอิน */
             flex-direction: column;
             height: 100vh;
         }
@@ -50,24 +134,12 @@
             flex-shrink: 0;
         }
 
-        /* Mobile Style (หน้าจอมือถือ < 768px - แถวละ 2 เมนู) */
+        /* Mobile Style (< 768px) */
         @media (max-width: 767px) {
             .app-header { padding: 10px 10px 4px 10px; }
             .school-logo { height: 42px; margin-bottom: 2px; }
-            .app-title { 
-                font-size: 1.3rem; 
-                line-height: 1.1; 
-                color: var(--primary); 
-                font-weight: 800; 
-                margin-bottom: 2px; 
-            }
-            .app-subtitle { 
-                font-size: 0.8rem; 
-                margin-top: 0px; 
-                margin-bottom: 5px; 
-                font-weight: 600; 
-                color: #475569;
-            }
+            .app-title { font-size: 1.3rem; line-height: 1.1; color: var(--primary); font-weight: 800; margin-bottom: 2px; }
+            .app-subtitle { font-size: 0.8rem; margin: 0 0 5px 0; font-weight: 600; color: #475569; }
             #mainMenu {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 16px 8px;
@@ -76,40 +148,17 @@
                 margin-bottom: 75px;
                 overflow-y: auto;
             }
-            .icon-box { 
-                width: 60px; 
-                height: 60px; 
-                border-radius: 16px; 
-                font-size: 1.6rem; 
-                margin-bottom: 6px; 
-            }
-            .menu-label { 
-                font-size: 0.95rem; 
-                line-height: 1.2; 
-                font-weight: 600; 
-                color: #0f172a;
-            }
+            .icon-box { width: 60px; height: 60px; border-radius: 16px; font-size: 1.6rem; margin-bottom: 6px; }
+            .menu-label { font-size: 0.95rem; line-height: 1.2; font-weight: 600; color: #0f172a; }
             .menu-item { height: 105px; padding: 4px; }
         }
 
-        /* Tablet Style (หน้าจอแท็บเล็ต 768px - 1023px - แถวละ 4 เมนู) */
+        /* Tablet Style (768px - 1023px) */
         @media (min-width: 768px) and (max-width: 1023px) {
             .app-header { padding: 12px 16px 6px 16px; }
             .school-logo { height: 50px; margin-bottom: 4px; }
-            .app-title { 
-                font-size: 1.6rem; 
-                line-height: 1.1; 
-                color: var(--primary); 
-                font-weight: 800; 
-                margin-bottom: 2px; 
-            }
-            .app-subtitle { 
-                font-size: 0.92rem; 
-                margin-top: 0px; 
-                margin-bottom: 5px; 
-                font-weight: 600; 
-                color: #475569;
-            }
+            .app-title { font-size: 1.6rem; line-height: 1.1; color: var(--primary); font-weight: 800; margin-bottom: 2px; }
+            .app-subtitle { font-size: 0.92rem; margin: 0 0 5px 0; font-weight: 600; color: #475569; }
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 24px 16px;
@@ -118,28 +167,17 @@
                 margin-bottom: 75px;
                 overflow-y: auto;
             }
-            .icon-box { 
-                width: 70px; 
-                height: 70px; 
-                border-radius: 18px; 
-                font-size: 1.85rem; 
-                margin-bottom: 8px; 
-            }
-            .menu-label { 
-                font-size: 1.02rem; 
-                line-height: 1.2; 
-                font-weight: 700; 
-                color: #0f172a;
-            }
+            .icon-box { width: 70px; height: 70px; border-radius: 18px; font-size: 1.85rem; margin-bottom: 8px; }
+            .menu-label { font-size: 1.02rem; line-height: 1.2; font-weight: 700; color: #0f172a; }
             .menu-item { height: 135px; padding: 8px; }
         }
 
-        /* Desktop Style (หน้าจอใหญ่ >= 1024px - แถวละ 4 เมนู สมดุล 2 แถว) */
+        /* Desktop Style (>= 1024px) */
         @media (min-width: 1024px) {
             .app-header { padding: 14px 20px 10px 20px; } 
             .school-logo { height: 60px; margin-bottom: 5px; }
             .app-title { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 0; }
-            .app-subtitle { font-size: 1.02rem; margin-top: 2px; margin-bottom: 5px; color: #475569; font-weight: 600; }
+            .app-subtitle { font-size: 1.02rem; margin: 2px 0 5px 0; color: #475569; font-weight: 600; }
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 30px 20px; 
@@ -148,18 +186,8 @@
                 align-content: center;
                 margin-bottom: 80px; 
             }
-            .icon-box { 
-                width: 82px; 
-                height: 82px; 
-                border-radius: 22px; 
-                font-size: 2.1rem; 
-                margin-bottom: 10px; 
-            }
-            .menu-label { 
-                font-size: 1.12rem; 
-                font-weight: 700; 
-                color: #0f172a; 
-            }
+            .icon-box { width: 82px; height: 82px; border-radius: 22px; font-size: 2.1rem; margin-bottom: 10px; }
+            .menu-label { font-size: 1.12rem; font-weight: 700; color: #0f172a; }
             .menu-item { height: 160px; padding: 10px; }
             .menu-item:hover { transform: translateY(-4px); }
         }
@@ -211,15 +239,30 @@
         }
         .nav-btn {
             display: flex; flex-direction: column; align-items: center;
-            color: #94a3b8; border: none; background: none; flex: 1; font-size: 0.8rem; font-weight: 600;
+            color: #94a3b8; border: none; background: none; flex: 1; font-size: 0.78rem; font-weight: 600;
         }
         .nav-btn.active { color: var(--primary); font-weight: 700; }
-        .nav-btn i { font-size: 1.4rem; margin-bottom: 2px; }
+        .nav-btn i { font-size: 1.35rem; margin-bottom: 2px; }
     </style>
 </head>
 <body>
 
-<div class="app-wrapper">
+<!-- หน้าต่างเข้าสู่ระบบ -->
+<div id="loginOverlay">
+    <div class="login-card">
+        <img src="https://raw.githubusercontent.com/joodami/school-assets/main/logo.png" alt="Logo" class="login-logo">
+        <h2 class="login-title">PS-Sarabun</h2>
+        <p class="login-subtitle">กรุณากรอกหมายเลขโทรศัพท์เพื่อเข้าใช้งานระบบ</p>
+        <input type="tel" id="phoneInput" class="phone-input" placeholder="08XXXXXXXX" maxlength="10" inputmode="numeric">
+        <button class="btn-login" onclick="handleLogin()">
+            <i class="fas fa-sign-in-alt me-1"></i> เข้าสู่ระบบ
+        </button>
+        <div id="loginError">ไม่พบหมายเลขโทรศัพท์นี้ในระบบ กรุณาลองใหม่อีกครั้ง</div>
+    </div>
+</div>
+
+<!-- เนื้อหาหลักของแอป -->
+<div id="appWrapper" class="app-wrapper">
     <header id="headerArea" class="app-header">
         <img src="https://raw.githubusercontent.com/joodami/school-assets/main/logo.png" alt="Logo" class="school-logo">
         <h1 class="app-title">PS-Sarabun</h1>
@@ -276,15 +319,94 @@
             <span>รีเฟรช</span>
         </button>
         <button onclick="window.open('https://lin.ee/U7sLDp0', '_blank')" class="nav-btn">
-            <i class="fab fa-line" style="color: var(--primary); font-size: 1.6rem;"></i>
+            <i class="fab fa-line" style="color: var(--primary); font-size: 1.5rem;"></i>
             <span style="color: #64748b; font-weight: 500;">ติดต่อ Line</span>
+        </button>
+        <button onclick="handleLogout()" class="nav-btn">
+            <i class="fas fa-sign-out-alt" style="color: #dc2626;"></i>
+            <span style="color: #dc2626;">ออกจากระบบ</span>
         </button>
     </nav>
 </div>
 
 <script>
+    // นำ URL ที่ได้จาก Deploy Google Apps Script (/exec) มาวางตรงนี้
+    const AUTH_API_URL = 'https://script.google.com/a/macros/phiman.ac.th/s/AKfycbzzHbyPrN5qiwo-Tu96JnYTzIPb3ry0yl4mGtMJXEov0tzoHW36U78OdMwuHY6zhQYiVA/exec';
+
+    const STORAGE_KEY = 'ps_sarabun_user_phone';
+    const NAME_KEY = 'ps_sarabun_user_name';
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedPhone = localStorage.getItem(STORAGE_KEY);
+        if (savedPhone) {
+            showApp();
+        }
+
+        document.getElementById('phoneInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+    });
+
+    async function handleLogin() {
+        const inputEl = document.getElementById('phoneInput');
+        const btnEl = document.querySelector('.btn-login');
+        const errorEl = document.getElementById('loginError');
+        const cleanPhone = inputEl.value.replace(/\D/g, '');
+
+        errorEl.style.display = 'none';
+
+        if (cleanPhone.length !== 10) {
+            errorEl.textContent = 'กรุณากรอกหมายเลขโทรศัพท์ให้ครบ 10 หลักค่ะ';
+            errorEl.style.display = 'block';
+            return;
+        }
+
+        // แสดงสถานะกำลังตรวจสอบ
+        const originalBtnHtml = btnEl.innerHTML;
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> กำลังตรวจสอบ...';
+
+        try {
+            const response = await fetch(`${AUTH_API_URL}?phone=${encodeURIComponent(cleanPhone)}`);
+            const result = await response.json();
+
+            if (result.allowed) {
+                localStorage.setItem(STORAGE_KEY, cleanPhone);
+                if (result.name) {
+                    localStorage.setItem(NAME_KEY, result.name);
+                }
+                showApp();
+            } else {
+                errorEl.textContent = result.message || 'ไม่พบหมายเลขโทรศัพท์นี้ในระบบ กรุณาลองใหม่อีกครั้ง';
+                errorEl.style.display = 'block';
+            }
+        } catch (err) {
+            errorEl.textContent = 'ไม่สามารถเชื่อมต่อระบบตรวจสอบได้ กรุณาลองใหม่อีกครั้งค่ะ';
+            errorEl.style.display = 'block';
+        } finally {
+            btnEl.disabled = false;
+            btnEl.innerHTML = originalBtnHtml;
+        }
+    }
+
+    function showApp() {
+        document.getElementById('loginOverlay').style.display = 'none';
+        document.getElementById('appWrapper').style.display = 'flex';
+    }
+
+    function handleLogout() {
+        if (confirm('ต้องการออกจากระบบใช่หรือไม่?')) {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(NAME_KEY);
+            document.getElementById('systemContent').src = '';
+            document.getElementById('phoneInput').value = '';
+            document.getElementById('appWrapper').style.display = 'none';
+            document.getElementById('loginOverlay').style.display = 'flex';
+        }
+    }
+
     function openSystem(url) {
-        if(url.startsWith('URL_')) {
+        if (url.startsWith('URL_')) {
             alert('ส่วนนี้กำลังเตรียมพร้อมสำหรับเชื่อมต่อระบบของคุณค่ะ');
             return;
         }
@@ -303,6 +425,6 @@
         document.getElementById('mainMenu').style.display = 'grid';
     }
 </script>
-
+    
 </body>
 </html>
