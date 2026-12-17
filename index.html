@@ -730,14 +730,12 @@
     }
 
     function handleLogout() {
-        if (confirm('ต้องการออกจากระบบใช่หรือไม่?')) {
-            localStorage.removeItem(STORAGE_PHONE);
-            localStorage.removeItem(STORAGE_NAME);
-            localStorage.removeItem(STORAGE_ROLE);
-            pendingUrl = null;
-            updateUserUI();
-            goHome();
-        }
+        localStorage.removeItem(STORAGE_PHONE);
+        localStorage.removeItem(STORAGE_NAME);
+        localStorage.removeItem(STORAGE_ROLE);
+        pendingUrl = null;
+        updateUserUI();
+        goHome();
     }
 </script>
 
