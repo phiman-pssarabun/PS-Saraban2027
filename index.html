@@ -149,6 +149,11 @@
             flex-shrink: 0;
         }
 
+        .app-year {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
         .user-badge {
             display: none;
             align-items: center;
@@ -165,9 +170,10 @@
         /* Mobile Style (< 768px - แถวละ 2 เมนู ขนาดกะทัดรัด พ้นแถบล่าง) */
         @media (max-width: 767px) {
             .app-header { padding: 6px 8px 4px 8px; }
-            .school-logo { height: 34px; margin-bottom: 1px; }
-            .app-title { font-size: 1.15rem; line-height: 1.05; color: var(--primary); font-weight: 800; margin-bottom: 1px; }
-            .app-subtitle { font-size: 0.72rem; margin: 0 0 3px 0; font-weight: 600; color: #475569; }
+            .school-logo { height: 32px; margin-bottom: 1px; }
+            .app-title { font-size: 1.12rem; line-height: 1.05; color: var(--primary); font-weight: 800; margin-bottom: 1px; }
+            .app-subtitle { font-size: 0.7rem; margin: 0 0 1px 0; font-weight: 600; color: #475569; }
+            .app-year { font-size: 0.72rem; margin: 0 0 3px 0; }
             #mainMenu {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 6px 6px;
@@ -182,10 +188,11 @@
 
         /* Tablet Style (768px - 1023px) */
         @media (min-width: 768px) and (max-width: 1023px) {
-            .app-header { padding: 12px 16px 6px 16px; }
-            .school-logo { height: 50px; margin-bottom: 4px; }
-            .app-title { font-size: 1.6rem; line-height: 1.1; color: var(--primary); font-weight: 800; margin-bottom: 2px; }
-            .app-subtitle { font-size: 0.92rem; margin: 0 0 4px 0; font-weight: 600; color: #475569; }
+            .app-header { padding: 10px 16px 6px 16px; }
+            .school-logo { height: 48px; margin-bottom: 4px; }
+            .app-title { font-size: 1.55rem; line-height: 1.1; color: var(--primary); font-weight: 800; margin-bottom: 2px; }
+            .app-subtitle { font-size: 0.9rem; margin: 0 0 2px 0; font-weight: 600; color: #475569; }
+            .app-year { font-size: 0.92rem; margin: 0 0 4px 0; }
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 24px 16px;
@@ -200,10 +207,11 @@
 
         /* Desktop Style (>= 1024px) */
         @media (min-width: 1024px) {
-            .app-header { padding: 14px 20px 8px 20px; } 
-            .school-logo { height: 60px; margin-bottom: 5px; }
-            .app-title { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 0; }
-            .app-subtitle { font-size: 1.02rem; margin: 2px 0 4px 0; color: #475569; font-weight: 600; }
+            .app-header { padding: 12px 20px 8px 20px; } 
+            .school-logo { height: 58px; margin-bottom: 4px; }
+            .app-title { font-size: 1.95rem; font-weight: 800; color: var(--primary); margin: 0; }
+            .app-subtitle { font-size: 1rem; margin: 2px 0 1px 0; color: #475569; font-weight: 600; }
+            .app-year { font-size: 1.02rem; margin: 0 0 4px 0; }
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
                 gap: 30px 20px; 
@@ -316,6 +324,7 @@
         <img src="https://raw.githubusercontent.com/joodami/school-assets/main/logo.png" alt="Logo" class="school-logo">
         <h1 class="app-title">PS-Sarabun</h1>
         <p class="app-subtitle">ระบบสารบรรณอิเล็กทรอนิกส์ โรงเรียนพิมานพิทยาสรรค์</p>
+        <p class="app-year">ประจำปี 2570</p>
         <div id="userBadge" class="user-badge">
             <i class="fas fa-user-check"></i>
             <span id="displayUserName">ผู้ใช้งาน</span>
