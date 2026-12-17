@@ -205,24 +205,41 @@
             .menu-item { height: 135px; padding: 8px; }
         }
 
-        /* Desktop Style (>= 1024px) */
+        /* Desktop / Notebook Style (>= 1024px) */
         @media (min-width: 1024px) {
-            .app-header { padding: 12px 20px 8px 20px; } 
-            .school-logo { height: 58px; margin-bottom: 4px; }
-            .app-title { font-size: 1.95rem; font-weight: 800; color: var(--primary); margin: 0; }
-            .app-subtitle { font-size: 1rem; margin: 2px 0 1px 0; color: #475569; font-weight: 600; }
-            .app-year { font-size: 1.02rem; margin: 0 0 4px 0; }
+            .app-header { padding: 8px 18px 6px 18px; } 
+            .school-logo { height: 44px; margin-bottom: 2px; }
+            .app-title { font-size: 1.65rem; line-height: 1.1; font-weight: 800; color: var(--primary); margin: 0; }
+            .app-subtitle { font-size: 0.9rem; margin: 1px 0 0 0; color: #475569; font-weight: 600; }
+            .app-year { font-size: 0.92rem; margin: 0 0 2px 0; }
             #mainMenu {
                 grid-template-columns: repeat(4, 1fr);
-                gap: 30px 20px; 
-                padding: 26px 30px 90px 30px;
-                max-width: 1200px;
+                gap: 14px 18px; 
+                padding: 12px 24px 84px 24px;
+                max-width: 1180px;
                 align-content: center;
+                overflow-y: auto;
             }
-            .icon-box { width: 82px; height: 82px; border-radius: 22px; font-size: 2.1rem; margin-bottom: 10px; }
-            .menu-label { font-size: 1.12rem; font-weight: 700; color: #0f172a; }
-            .menu-item { height: 160px; padding: 10px; }
-            .menu-item:hover { transform: translateY(-4px); }
+            .icon-box { width: 68px; height: 68px; border-radius: 18px; font-size: 1.75rem; margin-bottom: 6px; }
+            .menu-label { font-size: 1.02rem; font-weight: 700; color: #0f172a; }
+            .menu-item { height: 122px; padding: 6px; }
+            .menu-item:hover { transform: translateY(-3px); }
+        }
+
+        /* หน้าจอโน้ตบุ๊กที่ความสูงจำกัด (เช่น 720p - 768p) */
+        @media (min-width: 1024px) and (max-height: 780px) {
+            .app-header { padding: 6px 16px 4px 16px; }
+            .school-logo { height: 36px; margin-bottom: 1px; }
+            .app-title { font-size: 1.45rem; }
+            .app-subtitle { font-size: 0.82rem; }
+            .app-year { font-size: 0.84rem; margin: 0; }
+            #mainMenu {
+                gap: 8px 16px;
+                padding: 8px 24px 80px 24px;
+            }
+            .icon-box { width: 58px; height: 58px; border-radius: 16px; font-size: 1.5rem; margin-bottom: 4px; }
+            .menu-label { font-size: 0.95rem; }
+            .menu-item { height: 104px; padding: 4px; }
         }
 
         #mainMenu {
