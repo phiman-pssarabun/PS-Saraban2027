@@ -50,19 +50,19 @@
             flex-shrink: 0;
         }
 
-        /* Mobile Style (หน้าจอเล็ก) */
-        @media (max-width: 1023px) {
-            .app-header { padding: 8px 10px 0 10px; }
-            .school-logo { height: 40px; margin-bottom: 2px; }
+        /* Mobile Style (หน้าจอมือถือ < 768px - แถวละ 2 เมนู) */
+        @media (max-width: 767px) {
+            .app-header { padding: 10px 10px 4px 10px; }
+            .school-logo { height: 42px; margin-bottom: 2px; }
             .app-title { 
-                font-size: 1.25rem; 
-                line-height: 1.0; 
+                font-size: 1.3rem; 
+                line-height: 1.1; 
                 color: var(--primary); 
                 font-weight: 800; 
-                margin-bottom: 0px; 
+                margin-bottom: 2px; 
             }
             .app-subtitle { 
-                font-size: 0.78rem; 
+                font-size: 0.8rem; 
                 margin-top: 0px; 
                 margin-bottom: 5px; 
                 font-weight: 600; 
@@ -70,56 +70,98 @@
             }
             #mainMenu {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 8px 0;
-                padding: 12px 10px;
+                gap: 16px 8px;
+                padding: 20px 12px;
                 align-content: start;
                 margin-bottom: 75px;
                 overflow-y: auto;
             }
             .icon-box { 
-                width: 48px; 
-                height: 48px; 
-                border-radius: 14px; 
-                font-size: 1.3rem; 
-                margin-bottom: 4px; 
+                width: 60px; 
+                height: 60px; 
+                border-radius: 16px; 
+                font-size: 1.6rem; 
+                margin-bottom: 6px; 
             }
             .menu-label { 
-                font-size: 0.85rem; 
-                line-height: 1.1; 
+                font-size: 0.95rem; 
+                line-height: 1.2; 
                 font-weight: 600; 
                 color: #0f172a;
             }
-            .menu-item { height: 80px; padding: 0; }
+            .menu-item { height: 105px; padding: 4px; }
         }
 
-        /* Desktop Style (หน้าจอใหญ่ - แถวละ 6 เมนู ไม่มีขอบการ์ด) */
-        @media (min-width: 1024px) {
-            .app-header { padding: 12px 20px 8px 20px; } 
-            .school-logo { height: 58px; margin-bottom: 5px; }
-            .app-title { font-size: 1.9rem; font-weight: 800; color: var(--primary); margin: 0; }
-            .app-subtitle { font-size: 1rem; margin-top: 2px; margin-bottom: 5px; color: #475569; font-weight: 600; }
+        /* Tablet Style (หน้าจอแท็บเล็ต 768px - 1023px - แถวละ 4 เมนู) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .app-header { padding: 12px 16px 6px 16px; }
+            .school-logo { height: 50px; margin-bottom: 4px; }
+            .app-title { 
+                font-size: 1.6rem; 
+                line-height: 1.1; 
+                color: var(--primary); 
+                font-weight: 800; 
+                margin-bottom: 2px; 
+            }
+            .app-subtitle { 
+                font-size: 0.92rem; 
+                margin-top: 0px; 
+                margin-bottom: 5px; 
+                font-weight: 600; 
+                color: #475569;
+            }
             #mainMenu {
-                grid-template-columns: repeat(6, 1fr);
-                gap: 15px; 
-                padding: 24px 30px;
-                max-width: 1380px;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 24px 16px;
+                padding: 28px 24px;
+                align-content: center;
+                margin-bottom: 75px;
+                overflow-y: auto;
+            }
+            .icon-box { 
+                width: 70px; 
+                height: 70px; 
+                border-radius: 18px; 
+                font-size: 1.85rem; 
+                margin-bottom: 8px; 
+            }
+            .menu-label { 
+                font-size: 1.02rem; 
+                line-height: 1.2; 
+                font-weight: 700; 
+                color: #0f172a;
+            }
+            .menu-item { height: 135px; padding: 8px; }
+        }
+
+        /* Desktop Style (หน้าจอใหญ่ >= 1024px - แถวละ 4 เมนู สมดุล 2 แถว) */
+        @media (min-width: 1024px) {
+            .app-header { padding: 14px 20px 10px 20px; } 
+            .school-logo { height: 60px; margin-bottom: 5px; }
+            .app-title { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 0; }
+            .app-subtitle { font-size: 1.02rem; margin-top: 2px; margin-bottom: 5px; color: #475569; font-weight: 600; }
+            #mainMenu {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 30px 20px; 
+                padding: 30px;
+                max-width: 1200px;
                 align-content: center;
                 margin-bottom: 80px; 
             }
             .icon-box { 
-                width: 65px; 
-                height: 65px; 
-                border-radius: 18px; 
-                font-size: 1.65rem; 
-                margin-bottom: 8px; 
+                width: 82px; 
+                height: 82px; 
+                border-radius: 22px; 
+                font-size: 2.1rem; 
+                margin-bottom: 10px; 
             }
             .menu-label { 
-                font-size: 0.98rem; 
+                font-size: 1.12rem; 
                 font-weight: 700; 
                 color: #0f172a; 
             }
-            .menu-item { height: 135px; padding: 8px; }
-            .menu-item:hover { transform: translateY(-3px); }
+            .menu-item { height: 160px; padding: 10px; }
+            .menu-item:hover { transform: translateY(-4px); }
         }
 
         #mainMenu {
@@ -149,13 +191,13 @@
             justify-content: center;
             color: white;
             background: var(--main-gradient);
-            box-shadow: 0 4px 10px rgba(26, 82, 118, 0.22);
+            box-shadow: 0 4px 12px rgba(26, 82, 118, 0.25);
             flex-shrink: 0;
         }
 
         .menu-label { 
             text-align: center; 
-            line-height: 1.2; 
+            line-height: 1.25; 
             white-space: nowrap;
         }
         
@@ -164,7 +206,7 @@
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0;
             height: 70px; background: white;
-            display: flex; justify-around: space-around; align-items: center;
+            display: flex; justify-content: space-around; align-items: center;
             border-top: 1px solid #e2e8f0; z-index: 2000;
         }
         .nav-btn {
@@ -185,7 +227,7 @@
     </header>
 
     <main id="mainMenu">
-        <!-- แถวที่ 1 (6 เมนู) -->
+        <!-- แถวที่ 1 (4 เมนู) -->
         <div class="menu-item" onclick="openSystem('https://joodami.github.io/BookNumber0169/')">
             <div class="icon-box"><i class="fas fa-file-export"></i></div>
             <span class="menu-label">ขอเลขหนังสือออก</span>
@@ -202,19 +244,11 @@
             <div class="icon-box"><i class="fas fa-award"></i></div>
             <span class="menu-label">ออกเลขเกียรติบัตร</span>
         </div>
+
+        <!-- แถวที่ 2 (4 เมนู) -->
         <div class="menu-item" onclick="openSystem('https://joodami.github.io/sentonline69/')">
             <div class="icon-box"><i class="fas fa-pen-nib"></i></div>
             <span class="menu-label">เสนอเซ็นหนังสือออนไลน์</span>
-        </div>
-        <div class="menu-item" onclick="openSystem('https://joodami.github.io/track-status69/')">
-            <div class="icon-box"><i class="fas fa-history"></i></div>
-            <span class="menu-label">เช็กสถานะเสนอเซ็นออนไลน์</span>
-        </div>
-
-        <!-- แถวที่ 2 (6 เมนู) -->
-        <div class="menu-item" onclick="openSystem('https://phiman-pssarabun.github.io/Submit-a-file/')">
-            <div class="icon-box"><i class="fas fa-folder-open"></i></div>
-            <span class="menu-label">เช็กสถานะเสนอแฟ้มผู้อำนวยการ</span>
         </div>
         <div class="menu-item" onclick="openSystem('https://joodami.github.io/Reserve-a-car69/')">
             <div class="icon-box"><i class="fas fa-car-side"></i></div>
@@ -227,14 +261,6 @@
         <div class="menu-item" onclick="openSystem('https://joodami.github.io/download-item/')">
             <div class="icon-box"><i class="fas fa-file-download"></i></div>
             <span class="menu-label">แบบฟอร์มหนังสือราชการ</span>
-        </div>
-        <div class="menu-item" onclick="openSystem('https://phiman-pssarabun.github.io/Track-parcel-status/')">
-            <div class="icon-box"><i class="fas fa-box"></i></div>
-            <span class="menu-label">ติดตามสถานะฝากส่งไปรษณีย์</span>
-        </div>
-        <div class="menu-item" onclick="openSystem('https://joodami.github.io/ContactLogs/')">
-            <div class="icon-box"><i class="fas fa-address-book"></i></div>
-            <span class="menu-label">ข้อมูลติดต่อ</span>
         </div>
     </main>
 
